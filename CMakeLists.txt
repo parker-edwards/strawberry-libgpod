@@ -104,7 +104,7 @@ if (${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
 endif()
 #add_definitions(-DHAVE_LOCALTIME_R)
 
-add_library(gpod SHARED ${SOURCES})
+add_library(gpod ${SOURCES})
 
 target_include_directories(gpod SYSTEM PRIVATE
   ${GLIB_INCLUDE_DIRS}
