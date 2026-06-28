@@ -71,6 +71,7 @@ pkg_search_module(LIBPLIST REQUIRED libplist-2.0 libplist)
 pkg_check_modules(LIBIMOBILEDEVICE libimobiledevice-1.0)
 pkg_check_modules(SQLITE3 REQUIRED sqlite3)
 pkg_check_modules(ZLIB REQUIRED zlib)
+pkg_check_modules(LIBXML2 REQUIRED libxml-2.0)
 check_include_files(unistd.h HAVE_UNISTD_H)
 
 option(ENABLE_GDKPIXBUF "Build with gdk-pixbuf support" ${GDK_PIXBUF_FOUND})
@@ -78,6 +79,8 @@ option(ENABLE_LIBIMOBILEDEVICE "Build with libimobiledevice support" ${LIBIMOBIL
 
 set(HAVE_GDKPIXBUF ${ENABLE_GDKPIXBUF})
 set(HAVE_LIBIMOBILEDEVICE ${ENABLE_LIBIMOBILEDEVICE})
+option(ENABLE_LIBXML "Build with libxml2 plist parsing (SysInfoExtended)" ${LIBXML2_FOUND})
+set(HAVE_LIBXML ${ENABLE_LIBXML})
 
 set(LIBGPOD_BLOB_DIR "${CMAKE_INSTALL_PREFIX}/libgpod")
 set(VERSION 0.8.0)
@@ -148,6 +151,12 @@ if(ENABLE_LIBIMOBILEDEVICE)
   target_include_directories(gpod SYSTEM PRIVATE ${LIBIMOBILEDEVICE_INCLUDE_DIRS})
   target_link_directories(gpod PRIVATE ${LIBIMOBILEDEVICE_LIBRARY_DIRS})
   target_link_libraries(gpod PRIVATE ${LIBIMOBILEDEVICE_LIBRARIES})
+endif()
+
+if(ENABLE_LIBXML)
+  target_include_directories(gpod SYSTEM PRIVATE ${LIBXML2_INCLUDE_DIRS})
+  target_link_directories(gpod PRIVATE ${LIBXML2_LIBRARY_DIRS})
+  target_link_libraries(gpod PRIVATE ${LIBXML2_LIBRARIES})
 endif()
 
 install(TARGETS gpod

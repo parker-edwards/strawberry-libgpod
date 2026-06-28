@@ -1854,6 +1854,13 @@ void itdb_device_set_mountpoint (Itdb_Device *device, const gchar *mp);
 gboolean itdb_device_read_sysinfo (Itdb_Device *device);
 gboolean itdb_device_write_sysinfo (Itdb_Device *device, GError **error);
 gchar *itdb_device_get_sysinfo (const Itdb_Device *device, const gchar *field);
+/* DEMM diagnostic (fork-local addition): reports whether SysInfoExtended was
+ * parsed for this device and how many cover-art formats it advertises.
+ * Returns TRUE when device->sysinfo_extended is non-NULL. When
+ * out_format_count is non-NULL it receives the cover-art format count
+ * (0 if SysInfoExtended did not parse or lists no formats). */
+gboolean itdb_device_demm_artwork_probe (const Itdb_Device *device,
+                                         guint *out_format_count);
 void itdb_device_set_sysinfo (Itdb_Device *device,
 			      const gchar *field, const gchar *value);
 const Itdb_IpodInfo *itdb_device_get_ipod_info (const Itdb_Device *device);

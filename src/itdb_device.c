@@ -2360,3 +2360,20 @@ enum ItdbShadowDBVersion itdb_device_get_shadowdb_version (const Itdb_Device *de
 
     return version;
 }
+
+gboolean itdb_device_demm_artwork_probe (const Itdb_Device *device,
+                                         guint *out_format_count)
+{
+    if (out_format_count != NULL) {
+        *out_format_count = 0;
+    }
+    if (device == NULL || device->sysinfo_extended == NULL) {
+        return FALSE;
+    }
+    if (out_format_count != NULL) {
+        const GList *formats =
+            itdb_sysinfo_properties_get_cover_art_formats (device->sysinfo_extended);
+        *out_format_count = g_list_length ((GList *) formats);
+    }
+    return TRUE;
+}

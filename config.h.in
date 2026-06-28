@@ -3,6 +3,7 @@
 
 #cmakedefine HAVE_GDKPIXBUF
 #cmakedefine HAVE_LIBIMOBILEDEVICE
+#cmakedefine HAVE_LIBXML
 #cmakedefine HAVE_UNISTD_H
 #cmakedefine HAVE_G_MEMDUP2
 
